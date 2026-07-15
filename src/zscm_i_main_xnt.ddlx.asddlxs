@@ -1,0 +1,109 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.typeName: 'Sổ tổng hợp xuất nhập tồn'
+@UI.headerInfo.typeNamePlural: 'Sổ tổng hợp xuất nhập tồn'
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'CompanyCode'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'CompanyCode'
+annotate entity ZSCM_I_MAIN_XNT
+    with 
+{
+@UI.facet: [ {
+    label: 'General Information', 
+    id: 'GeneralInfo', 
+    purpose: #STANDARD, 
+    position: 10 , 
+    type: #IDENTIFICATION_REFERENCE
+  } ]
+  @EndUserText.label: 'View'
+@UI: { lineItem: [ { hidden: true } ] }
+  @UI: { identification: [ { hidden: true } ] } 
+  @UI.selectionField: [{ position: 10 }]
+ p_view;
+
+  @EndUserText.label: 'Company Code'
+  @UI: { lineItem: [ { position: 20 } ],
+         identification: [ { position: 20 } ] }
+  @UI.selectionField: [{ position: 20 }]
+  @Consumption.filter.selectionType: #SINGLE
+  @Consumption.filter.mandatory: true
+  @Consumption.valueHelpDefinition: [
+     { entity:  { name:    'I_CompanyCodeStdVH',
+                  element: 'CompanyCode' }
+     }]
+CompanyCode;
+
+  @UI: { lineItem: [ { position: 30 } ] }
+  @UI: { identification: [ { position: 30 } ] }
+  @UI.selectionField: [{ position: 30 }]
+  @Consumption.filter.hidden: true
+  @Consumption.filter.selectionType: #SINGLE
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'I_FiscalYearForCompanyCode', element: 'FiscalYear' },
+                                       distinctValues: true,
+                                        label  : 'Fiscal Year - Value Help', useForValidation: true
+                                       } ]
+FiscalYear ;
+
+  @UI.hidden: true
+object_id     ;
+
+  @UI.lineItem:       [ { hidden: true } ]
+  @UI.identification: [ { hidden: true } ]
+  @UI.selectionField: [ { position: 40 } ]
+  @EndUserText.label: 'G/L account/ TK hạch toán'
+  @Consumption.valueHelpDefinition: [{
+   entity: {
+     name: 'ZSCM_I_GLACCOUNT',
+     element: 'GLAccount'
+   }
+ }]
+GLAccount ;
+
+  @UI.lineItem:       [ { hidden: true } ]
+  @UI.identification: [ { hidden: true } ]
+  @UI.selectionField: [ { position: 50 } ]
+  @Consumption.filter.selectionType: #RANGE
+  @Consumption.filter.mandatory: true
+  @EndUserText.label: 'Posting date/Ngày hạch toán'
+PostingDate;
+
+  @UI.lineItem:       [ { hidden: true } ]
+  @UI.identification: [ { hidden: true } ]
+  @UI.selectionField: [ { position: 60 } ]
+  @Consumption.valueHelpDefinition: [{
+  qualifier: '',
+  entity: {
+   name: 'I_Plant',
+   element: 'Plant'
+  },
+  distinctValues: true,
+  useForValidation: true
+  }]
+  @Consumption.filter.mandatory: true
+  @EndUserText.label: 'Plant/ Nhà máy'
+Plant ;
+
+  @UI.lineItem:       [ { hidden: true } ]
+  @UI.identification: [ { hidden: true } ]
+  @UI.selectionField: [ { position: 70 } ]
+  @Consumption.valueHelpDefinition: [{
+  entity: {
+   name: 'I_ProductDescription_2',
+   element: 'Product'
+  }
+  }]
+  @EndUserText.label: 'Material/ Mã vật tư '
+material;
+
+  @EndUserText.label: 'Attachment'
+  @UI.lineItem:       [ { position: 80 } ]
+  @UI.identification: [ { position: 80 } ]
+attachment        ;
+
+  @UI.hidden: true
+mimetype            ;
+
+  @UI.hidden: true
+filename            ;
+    
+}

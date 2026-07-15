@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition ZSCM03A - XNT'
+define service ZUI_ZSCM03A_XNT {
+  expose ZSCM_I_MAIN_XNT;
+}
